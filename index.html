@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Message</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .notification-container {
+            position: fixed;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 400px;
+            background-color: rgba(0,0,0,0.8);
+            border-radius: 14px;
+            padding: 12px;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .app-name {
+            font-weight: bold;
+        }
+        .notification-time {
+            color: #aaa;
+            font-size: 0.9em;
+        }
+        .message-preview {
+            margin-bottom: 8px;
+        }
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background-color: #f1f1f1;
+            border-top: 1px solid #ddd;
+        }
+        button {
+            background-color: #007AFF;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 5px;
+            font-weight: bold;
+        }
+        input, select {
+            padding: 10px;
+            margin: 5px;
+            width: 90%;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <select id="senderSelect">
+            <option value="Messages">Messages</option>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Facebook">Facebook</option>
+            <option value="Twitter">Twitter</option>
+        </select>
+        <input type="text" id="senderName" placeholder="Sender name">
+        <input type="text" id="messageText" placeholder="Message text">
+        <button onclick="createNotification()">Show Notification</button>
+    </div>
+    
+    <script>
+        function createNotification() {
+            const app = document.getElementById('senderSelect').value;
+            const sender = document.getElementById('senderName').value || 'John Doe';
+            const message = document.getElementById('messageText').value || 'Hey, can you call me back when you get a chance?';
+            
+            // Remove any existing notification
+            const existingNotification = document.querySelector('.notification-container');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // Create new notification
+            const notification = document.createElement('div');
+            notification.className = 'notification-container';
+            
+            const now = new Date();
+            const timeStr = now.getHours() + ':' + (now.getMinutes() < 10 ? '0' : '') + now.getMinutes();
+            
+            notification.innerHTML = `
+                <div class="notification-header">
+                    <span class="app-name">${app}</span>
+                    <span class="notification-time">now</span>
+                </div>
+                <div class="sender-name">${sender}</div>
+                <div class="message-preview">${message}</div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto-hide controls for screenshot purposes
+            document.querySelector('.controls').style.display = 'none';
+            
+            // Restore controls after 5 seconds
+            setTimeout(() => {
+                document.querySelector('.controls').style.display = 'block';
+            }, 5000);
+        }
+        
+        // Initial notification on page load
+        window.onload = function() {
+            setTimeout(createNotification, 500);
+        };
+    </script>
+</body>
+</html>
